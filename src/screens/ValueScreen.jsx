@@ -13,56 +13,24 @@ import {
   ActivityIndicator,
 } from "react-native";
 
-const Check = () => {
+const ValueScreen = () => {
   const [inputText, setInputText] = useState("");
   const [outputText, setOutputText] = useState("");
-  const [peoplelooking, setPeoplelooking] = useState("0 people are");
+  const [peoplelooking, setPeoplelooking] = useState("Prototype: no live demand data.");
 
   const generateText = () => {
-    if (inputText == "iPhone 11") {
-      setPeoplelooking("1 person is");
-    } else {
-      setPeoplelooking(0);
-    }
-    const API_KEY = "ADD YOUR OPENAPI KEY";
-    const prompt = inputText;
-    const temperature = 0.7;
-    const maxTokens = 50;
-    const apiUrl =
-      "https://api.openai.com/v1/engines/text-curie-001/completions";
-    fetch(apiUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
-      },
-      body: JSON.stringify({
-        prompt:
-          "Give me a detailed price evalution for every single part of a" +
-          prompt +
-          "that is sellable. Don't give anything else but the name of the component and the estimated price.",
-        temperature: temperature,
-        max_tokens: maxTokens,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        console.log(data);
-        const generatedText = data.choices[0].text;
-        setOutputText(generatedText);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+    setOutputText(
+      "Automated valuation is a planned feature. Compare current secondhand listings for a price estimate."
+    );
   };
 
   return (
     <ImageBackground
-      source={require("./assets/background.jpg")}
+      source={require("../../assets/background.jpg")}
       style={styles.container}
     >
       <Text style={{ color: "white", textAlign: "center", fontSize: 30 }}>
-        {peoplelooking} currently looking for parts for this device
+        {peoplelooking}
       </Text>
 
       <View
@@ -102,7 +70,7 @@ const Check = () => {
           onPress={generateText}
         >
           <Text style={{ color: "white", fontSize: 20 }}>
-            Check price estimate
+            Check valuation availability
           </Text>
         </TouchableOpacity>
         <Text style={{ color: "white", fontSize: 20 }}>{outputText}</Text>
@@ -116,4 +84,4 @@ const styles = StyleSheet.create({
     padding: 20,
   },
 });
-export default Check;
+export default ValueScreen;

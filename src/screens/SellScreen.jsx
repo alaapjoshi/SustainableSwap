@@ -17,10 +17,7 @@ import MapView from "react-native-maps";
 import { LogBox } from "react-native";
 import * as Location from "expo-location";
 
-LogBox.ignoreLogs(["Warning: ..."]);
-LogBox.ignoreAllLogs();
-import { initializeApp } from "firebase/app";
-import { getFirestore, collection, getDocs } from "firebase/firestore";
+import { collection, getDocs } from "firebase/firestore";
 import "firebase/compat/storage";
 import { Card } from "react-native-paper";
 import { NavigationContainer } from "@react-navigation/native";
@@ -28,16 +25,12 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 const Stack = createNativeStackNavigator();
 import { useNavigation } from "@react-navigation/native";
 
-const firebaseConfig = {
-};
+import { db, firebase, storage, googleMapsApiKey } from "../services";
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-export default function Sell() {
+export default function SellScreen() {
   const navigation = useNavigation();
   return (
-    <NavigationContainer independent="true">
+    <NavigationContainer independent={true}>
       <Stack.Navigator>
         <Stack.Screen
           name="MyComp"
@@ -69,7 +62,7 @@ const Newscreen = ({ route }) => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
-        setErrorMsg("Permission to access location was denied");
+        Alert.alert("Location unavailable", "Allow location access to use nearby features.");
         return;
       }
 
@@ -102,13 +95,12 @@ const Newscreen = ({ route }) => {
       });
     };
     fetchData();
-  });
+  }, [imageUri]);
   useEffect(() => {
-    const originLat = { latitude };
-    const originLng = { longitude }; 
-    const destLat = Real2.latitude; 
-    const destLng = Real2.longitude; 
-    const apiKey = ""; // replace with your Google Maps API key
+    if (latitude === "null" || longitude === "null" || !Real2.latitude || !Real2.longitude) return;
+    const destLat = Real2.latitude;
+    const destLng = Real2.longitude;
+    const apiKey = googleMapsApiKey;
 
     const apiUrl = `https://maps.googleapis.com/maps/api/distancematrix/json?units=imperial&origins=${latitude},${longitude}&destinations=${destLat},${destLng}&key=${apiKey}`;
 
@@ -121,11 +113,11 @@ const Newscreen = ({ route }) => {
         setDistance(distance);
       })
       .catch((error) => console.log(error));
-  });
+  }, [latitude, longitude, Real2.latitude, Real2.longitude]);
 
   return (
     <ImageBackground
-      source={require("./assets/background.jpg")}
+      source={require("../../assets/background.jpg")}
       style={styles.container}
     >
       <ScrollView>
@@ -158,7 +150,7 @@ const Newscreen = ({ route }) => {
           </View>
           <View style={styles.row}>
             <Text style={styles.label}>Distance:</Text>
-            <Text>It it about {distance} away</Text>
+            <Text>It is about {distance} away</Text>
           </View>
           <TouchableOpacity
             style={{
@@ -182,7 +174,7 @@ const Newscreen = ({ route }) => {
 };
 
 function MyComponent2({ navigation }) {
-  const [Real, setReal] = useState("");
+  const [Real, setReal] = useState([]);
   const [loading, setLoading] = useState(true);
   const data2 = [];
   useEffect(() => {
@@ -207,10 +199,10 @@ function MyComponent2({ navigation }) {
       }, 500);
     };
     fetchData();
-  });
+  }, []);
 
   if (loading) {
-    // render the loading indicator for the first 3 seconds
+    // show a spinner while listings load
     return (
       <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
         <ActivityIndicator size="large" color="#0000ff" />

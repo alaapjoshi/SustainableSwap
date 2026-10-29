@@ -1,9 +1,10 @@
+import { googleMapsApiKey } from "../services";
 import React, { useState, useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 import * as Location from "expo-location";
 
-export default function App() {
+export default function RepairScreen() {
   const [region, setRegion] = useState(null);
   const [markers, setMarkers] = useState([]);
 
@@ -28,7 +29,7 @@ export default function App() {
   };
 
   const getNearbyRepairShops = async (latitude, longitude) => {
-    const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${latitude},${longitude}&radius=5000&type=electronics_repair&key=ADD YOUR GOOGLE MAPS API KEY`;
+    const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${latitude},${longitude}&radius=5000&type=electronics_repair&key=${googleMapsApiKey}`;
 
     try {
       const response = await fetch(url);

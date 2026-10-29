@@ -1,4 +1,4 @@
-import { React, useEffect } from "react";
+import React from "react";
 import {
   Alert,
   Animated,
@@ -10,19 +10,11 @@ import {
 import { CurvedBottomBarExpo } from "react-native-curved-bottom-bar";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { NavigationContainer } from "@react-navigation/native";
-import Check from "./check";
-import Repair from "./repair";
-import MyComponent from "./Store";
-import Upload from "./upload";
-import Sell from "./sell";
-const Screen1 = () => {
-  return <View style={styles.screen1} />;
-};
-
-const Screen2 = () => {
-  return <View style={styles.screen2} />;
-};
-
+import ValueScreen from "./src/screens/ValueScreen";
+import RepairScreen from "./src/screens/RepairScreen";
+import ShopScreen from "./src/screens/ShopScreen";
+import UploadScreen from "./src/screens/UploadScreen";
+import SellScreen from "./src/screens/SellScreen";
 export default function App() {
   const _renderIcon = (routeName, selectedTab) => {
     let icon = "";
@@ -69,7 +61,7 @@ export default function App() {
       <CurvedBottomBarExpo.Navigator
         type="DOWN"
         style={styles.bottomBar}
-        shadowStyle={styles.shawdow}
+        shadowStyle={styles.shadow}
         height={55}
         circleWidth={50}
         bgColor="white"
@@ -90,27 +82,27 @@ export default function App() {
         <CurvedBottomBarExpo.Screen
           name="Repairs Near Me"
           position="RIGHT"
-          component={() => <Repair />}
+          component={RepairScreen}
         />
 
         <CurvedBottomBarExpo.Screen
           name="Value Your Device"
-          component={() => <Check />}
+          component={ValueScreen}
           position="RIGHT"
         />
         <CurvedBottomBarExpo.Screen
           name="Shop"
-          component={() => <MyComponent />}
+          component={ShopScreen}
           position="LEFT"
         />
         <CurvedBottomBarExpo.Screen
           name="Sell"
-          component={() => <Sell />}
+          component={SellScreen}
           position="LEFT"
         />
         <CurvedBottomBarExpo.Screen
           name="Upload"
-          component={() => <Upload />}
+          component={UploadScreen}
         />
       </CurvedBottomBarExpo.Navigator>
     </NavigationContainer>
@@ -122,7 +114,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
   },
-  shawdow: {
+  shadow: {
     shadowColor: "#DDDDDD",
     shadowOffset: {
       width: 0,

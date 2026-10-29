@@ -15,18 +15,13 @@ import {
 import SelectDropdown from "react-native-select-dropdown";
 import * as ImagePicker from "expo-image-picker";
 import { LogBox } from "react-native";
-LogBox.ignoreLogs(["Warning: ..."]);
-LogBox.ignoreAllLogs();
 import { useNavigation } from "@react-navigation/native";
 
 import { Camera } from "expo-camera";
 import * as Location from "expo-location";
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
 import { collection, addDoc } from "firebase/firestore";
 import { getStorage, ref, uploadBytes } from "firebase/storage";
 import { RadioButton } from "react-native-paper";
-import firebase from "firebase/compat/app";
 import "firebase/compat/storage";
 
 const electronic = [
@@ -50,20 +45,9 @@ const condition = [
   "Other",
 ];
 
-//DELETE THIS LATER
-const firebaseConfig = {
+import { db, firebase, storage, googleMapsApiKey } from "../services";
 
-};
-
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
-}
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const storage = firebase.storage();
-
-export default function Upload() {
+export default function UploadScreen() {
   const [uploading, setUploading] = useState(false);
 
   const [latitude, setLatitude] = useState(null);
@@ -72,7 +56,7 @@ export default function Upload() {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
-        setErrorMsg("Permission to access location was denied");
+        Alert.alert("Location unavailable", "Allow location access to use nearby features.");
         return;
       }
 
@@ -95,10 +79,6 @@ export default function Upload() {
 
     if (!result.canceled) {
       setImage(result.assets[0].uri);
-      const response = await fetch(result.assets[0].uri);
-      const blob = await response.blob();
-      const ref = storage.ref().child("example.jpg");
-      await ref.put(blob);
     }
   };
 
@@ -143,7 +123,6 @@ export default function Upload() {
       () => {
         snapshot.snapshot.ref.getDownloadURL().then((url) => {
           setUploading(false);
-          console.log("Download URL: ", url);
           seturl2(url);
           blob.close();
           return url;
@@ -164,17 +143,16 @@ export default function Upload() {
         image: url2,
         checked: checked,
       });
-      console.log("Document written with ID: ", docRef.id);
     } catch (e) {
       console.error("Error adding document: ", e);
     }
-    Alert.alert("Succsessful", "Uploaded item to server!");
+    Alert.alert("Successful", "Uploaded item to server!");
   };
 
   return (
     <ScrollView>
       <ImageBackground
-        source={require("./assets/background.jpg")}
+        source={require("../../assets/background.jpg")}
         style={styles.container}
       >
         <View style={styles.container}>
