@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .canvas { width: 1600px; height: 1000px; padding: 80px 160px 80px 112px; gap: 96px; }
+  .copy { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+  .eyebrow { font-size: 22px; }
+  .title { font-size: 64px; }
+  .pitch { font-size: 30px; max-width: 700px; }
+  .detail { color: var(--muted); font-size: 22px; line-height: 1.5; max-width: 660px;
+            border-left: 3px solid var(--accent); padding-left: 20px; margin-top: 8px; }
+  .author { left: 112px; bottom: 56px; font-size: 18px; }
+  .phone { width: 402px; height: 840px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="copy">
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1 class="title" id="title"></h1>
+    <p class="pitch" id="pitch"></p>
+    <p class="detail" id="detail"></p>
+  </div>
+  <div class="phone"><img id="shot" alt=""></div>
+  <span class="author">SustainableSwap · Alaap Joshi</span>
+</div>
+<script>
+  // Render with ?n=1..4. Screens are frames from the 2023 hackathon demo recording.
+  const SHOTS = {
+    1: { screen: "shop", title: "Browse parts for sale",
+         pitch: "The Shop tab lists every part people have posted for sale, with a photo, the parts included and the price.",
+         detail: "Listings load from Cloud Firestore. Tap a card to open the full listing." },
+    2: { screen: "detail", title: "See how far away a part is",
+         pitch: "Each listing shows its condition and notes, plus the drive time and distance from where you are.",
+         detail: "Distance comes from the Google Distance Matrix API. “Open in maps” opens directions in Google Maps." },
+    3: { screen: "upload", title: "Post a part in one form",
+         pitch: "Choose buying or selling, pick the device type and condition, set a price and attach a photo.",
+         detail: "Photos upload to Firebase Storage. Listing details and your location save to Firestore." },
+    4: { screen: "map", title: "Find repair shops nearby",
+         pitch: "Repairs Near Me pins every electronics repair shop within 5 km of your current location.",
+         detail: "Results come from the Google Places API, shown on a native map with react-native-maps." },
+  };
+  const n = new URLSearchParams(location.search).get("n") || "1";
+  const s = SHOTS[n];
+  document.getElementById("eyebrow").textContent = `Feature 0${n}`;
+  document.getElementById("title").textContent = s.title;
+  document.getElementById("pitch").textContent = s.pitch;
+  document.getElementById("detail").textContent = s.detail;
+  document.getElementById("shot").src = `screens/${s.screen}.png`;
+</script>
+</body>
+</html>
