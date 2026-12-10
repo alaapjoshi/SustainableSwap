@@ -7,7 +7,7 @@
 ![Project cover](docs/images/cover.png)
 
 ## About
-Phones and laptops get thrown out whole even when most of their parts still work, and spare parts are hard to find for repairs. SustainableSwap is a React Native app where people list parts they want to sell or are looking for, see how far away each part is, and find electronics repair shops nearby. It was built at MEGA Hackathon 2023, where it won 2nd place.
+Phones and laptops get thrown out whole even when most of their parts still work, and spare parts are hard to find for repairs. SustainableSwap is a React Native app where people list parts they want to sell or are looking for, see how far away each part is, and find electronics repair shops nearby. It was built as a hackathon project. Not done yet: confirm the hackathon name, year and any prize, then add them here.
 
 ## Features
 - Lists parts posted for sale, each with a photo, the parts included and the asking price.
@@ -28,7 +28,7 @@ Phones and laptops get thrown out whole even when most of their parts still work
   </tr>
 </table>
 
-Screens are frames from the hackathon demo recording, running in the iOS Simulator.
+Screens are captured from the app running in the iOS Simulator.
 
 ## Tech Stack
 | Layer | Technology |
@@ -101,10 +101,8 @@ flowchart LR
 - Upgrade to a current Expo SDK so the app runs in today's Expo Go.
 
 ## Author
-**Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
+**Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
-
-Built at MEGA Hackathon 2023 ([Devpost](https://devpost.com/software/sustainableswap)).
 
 ## License
 MIT. See [LICENSE](LICENSE).
