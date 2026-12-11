@@ -1,0 +1,27 @@
+{
+ "title": "SustainableSwap",
+ "eyebrow": "Mobile marketplace",
+ "tagline": "Find used electronics parts and nearby shops to repair your devices.",
+ "chips": [
+  "React Native",
+  "Expo",
+  "Firebase",
+  "Google Maps"
+ ],
+ "accent": "#22C55E",
+ "stats": [
+  [
+   "2nd",
+   "MEGA Hackathon 2023"
+  ],
+  [
+   "1.6k",
+   "lines of code"
+  ],
+  [
+   "5 km",
+   "repair search radius"
+  ]
+ ],
+ "shot": "/Users/alaapjoshi/Developer/readme-redo/SustainableSwap/docs/images/src/screens/detail.png"
+}
